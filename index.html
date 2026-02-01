@@ -299,6 +299,7 @@
         }
 
         .safe-needle {
+            display: none;
             position: absolute;
             top: -20px;
             left: 50%;
@@ -387,6 +388,7 @@
             background: rgba(255,255,255,0.4);
             transform-origin: 50% 93px; /* Radius calculated based on dial size */
             margin-left: -1px;
+            display: none !important; /* hide ticks per user request */
         }
 
         .status-bar { 
@@ -518,7 +520,6 @@
                 </div>
 
             <div class="safe-container">
-                <div class="safe-needle"></div>
                 <div class="safe-outer-ring">
                     <div class="safe-dial" id="safe-dial">
                         <div class="dial-center">
@@ -898,29 +899,38 @@
         }
 
         function handleSafeTap() {
+            // prevent processing multiple events quickly (touchstart + mousedown + click)
             if (!g6_playing) return;
-            
+            if (handleSafeTapLocked) return;
+            handleSafeTapLocked = true;
+            setTimeout(() => handleSafeTapLocked = false, 300);
+
             const targetNum = g6_targetCode[g6_currentIndex];
-            const targetAngle = targetNum * 36; 
+            const targetAngle = targetNum * 36;
             let diff = Math.abs(g6_angle - targetAngle);
             if (diff > 180) diff = 360 - diff;
-            
-            const tolerance = 14; 
-            
+
+            const tolerance = 14;
+
             if (diff <= tolerance) {
                 playSound('unlock');
                 const slot = document.getElementById(`code-slot-${g6_currentIndex}`);
-                slot.classList.remove('current');
-                slot.classList.add('cracked');
+                if (slot) {
+                    slot.classList.remove('current');
+                    slot.classList.add('cracked');
+                }
                 g6_currentIndex++;
-                g6_direction *= -1; 
-                
+                g6_direction *= -1;
+
                 if (g6_currentIndex >= g6_targetCode.length) {
                     levelCompleteG6();
                 } else {
                     highlightCurrentSlot();
-                    document.getElementById('safe-light').className = 'safe-light green';
-                    setTimeout(() => document.getElementById('safe-light').className = 'safe-light', 200);
+                    const light = document.getElementById('safe-light');
+                    if (light) {
+                        light.className = 'safe-light green';
+                        setTimeout(() => { if (document.getElementById('safe-light')) document.getElementById('safe-light').className = 'safe-light'; }, 200);
+                    }
                 }
             } else {
                 gameOverG6();
@@ -951,6 +961,8 @@
             document.getElementById('start-btn-6').style.display = 'block';
             document.querySelector('#start-btn-6 button').innerText = "ULANGI LEVEL 1";
         }
+                // debounce lock for safe tap to prevent double/triple events
+                let handleSafeTapLocked = false;
 
         const cvs = document.getElementById('confetti-canvas'), cx = cvs.getContext('2d');
         let parts = [];
