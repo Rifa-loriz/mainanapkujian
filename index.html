@@ -230,167 +230,7 @@
         .btn-diff { background: linear-gradient(135deg, #ff5252, #d32f2f); }
         .btn-same { background: linear-gradient(135deg, #69f0ae, #00c853); color: #003300; }
 
-        /* --- GAME 6: SAFE CRACKER (VISUAL FIX) --- */
-        #safe-wrapper {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 25px;
-            margin: 30px 0;
-            position: relative;
-        }
-
-        /* CODE COLUMN FIX */
-        .code-column {
-            width: 70px;
-            background: rgba(30, 30, 30, 0.6);
-            border: 2px solid rgba(255, 255, 255, 0.05);
-            border-radius: 15px;
-            padding: 10px 8px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            max-height: 280px;
-            overflow-y: hidden; /* Hide scrollbar visual */
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.6);
-        }
-
-        /* Card warna seragam sesuai request */
-        .code-slot {
-            background: linear-gradient(145deg, #5d4037, #4e342e); /* Brownish metal */
-            color: rgba(255, 255, 255, 0.2);
-            font-family: 'Courier New', monospace;
-            font-weight: 900;
-            font-size: 1.4rem;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            border: 1px solid rgba(255,255,255,0.05);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-        }
-
-        /* Active card glow effect */
-        .code-slot.current {
-            background: linear-gradient(145deg, #ffca28, #ff6f00);
-            border: 2px solid #fff;
-            color: #3e2723;
-            transform: scale(1.05);
-            box-shadow: 0 0 20px rgba(255, 193, 7, 0.6);
-            z-index: 2;
-        }
-
-        .code-slot.cracked {
-            background: #2e7d32;
-            color: #a5d6a7;
-            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
-            transform: scale(0.95);
-            opacity: 0.7;
-        }
-
-        /* SAFE DIAL FIX */
-        .safe-container {
-            position: relative;
-            width: 240px;
-            height: 240px;
-            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5));
-        }
-
-        .safe-needle {
-            display: none;
-            position: absolute;
-            top: -20px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0; 
-            height: 0; 
-            border-left: 20px solid transparent;
-            border-right: 20px solid transparent;
-            border-top: 30px solid #ff1744;
-            z-index: 20;
-            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5));
-            animation: needleBounce 1s infinite alternate;
-        }
-        @keyframes needleBounce { from{transform:translate(-50%, 0);} to{transform:translate(-50%, -3px);} }
-
-        .safe-outer-ring {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, #455a64, #263238);
-            border: 6px solid #b0bec5;
-            box-shadow: 
-                0 15px 35px rgba(0,0,0,0.6),
-                inset 0 0 40px rgba(0,0,0,0.9);
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .safe-dial {
-            width: 82%;
-            height: 82%;
-            border-radius: 50%;
-            background: radial-gradient(circle, #37474f, #102027);
-            position: relative;
-            box-shadow: 0 0 15px rgba(0,0,0,0.8);
-            /* Rotation handled by JS */
-        }
-
-        .dial-center {
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 35%; height: 35%;
-            border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, #cfd8dc, #78909c);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.6);
-            z-index: 5;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid rgba(255,255,255,0.1);
-        }
-        
-        .safe-light {
-            width: 18px; height: 18px;
-            border-radius: 50%;
-            background: #222;
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.8);
-            transition: 0.2s;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-        .safe-light.green { background: #00e676; box-shadow: 0 0 15px #00e676, inset 0 0 5px #fff; }
-        .safe-light.red { background: #ff1744; box-shadow: 0 0 15px #ff1744, inset 0 0 5px #fff; }
-
-        .dial-number {
-            position: absolute;
-            top: 50%; left: 50%;
-            width: 30px; height: 30px;
-            margin-top: -15px; margin-left: -15px;
-            color: #fff;
-            font-weight: 800;
-            font-size: 1.3rem;
-            text-align: center;
-            line-height: 30px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.9);
-        }
-
-        /* Perbaikan Garis (Ticks) */
-        .dial-tick {
-            position: absolute;
-            top: 5px; /* Sedikit masuk ke dalam */
-            left: 50%;
-            width: 2px; height: 8px;
-            background: rgba(255,255,255,0.4);
-            transform-origin: 50% 93px; /* Radius calculated based on dial size */
-            margin-left: -1px;
-            display: none !important; /* hide ticks per user request */
-        }
-
+        /* Safe Cracker styles removed */
         .status-bar { 
             background: rgba(0,0,0,0.4); 
             padding: 8px 20px; 
@@ -510,36 +350,7 @@
         <button class="nav-btn" onclick="backToMenu()">Menu Utama</button>
     </div>
 
-    <div id="game-container-6" class="glass-panel hidden">
-        <h2>PEMBOBOL BRANKAS</h2>
-        <div class="status-bar" id="status-6">Level 1</div>
-        <p>Stop putaran tepat di angka target!</p>
-        
-        <div id="safe-wrapper">
-            <div class="code-column" id="safe-code-list">
-                </div>
-
-            <div class="safe-container">
-                <div class="safe-outer-ring">
-                    <div class="safe-dial" id="safe-dial">
-                        <div class="dial-center">
-                            <div class="safe-light" id="safe-light"></div>
-                        </div>
-                        </div>
-                </div>
-            </div>
-        </div>
-
-        <div id="controls-6">
-            <button class="action-btn safe-btn" onmousedown="handleSafeTap()" ontouchstart="handleSafeTap()">TAP STOP!</button>
-        </div>
-        
-        <div id="start-btn-6" style="margin-top:10px;">
-            <button class="action-btn" onclick="initGame6()">MULAI LEVEL 1</button>
-        </div>
-
-        <button class="nav-btn" onclick="backToMenu()">Menu Utama</button>
-    </div>
+    <!-- Safe Cracker game removed -->
 
     <script>
         // --- AUDIO ENGINE ---
@@ -617,19 +428,18 @@
             g2: parseInt(localStorage.getItem('arcade_g2')) || 0,
             g3: parseInt(localStorage.getItem('arcade_g3')) || 999,
             g4: parseInt(localStorage.getItem('arcade_g4')) || 0,
-            g5: parseInt(localStorage.getItem('arcade_g5')) || 0,
-            g6: parseInt(localStorage.getItem('arcade_g6')) || 0
-        };
+            g5: parseInt(localStorage.getItem('arcade_g5')) || 0
+            };
 
         function updateMenuScores() {
-            for(let i=1; i<=6; i++) {
-                const el = document.getElementById(`score-disp-${i}`);
-                if(el) {
-                    if(i===3) el.innerText = scores.g3 === 999 ? '-' : `${scores.g3}s`;
-                    else if(i===2 || i===5) el.innerText = `${scores[`g${i}`]}`;
-                    else el.innerText = `Lvl ${scores[`g${i}`]}`;
+            for(let i=1; i<=5; i++) {
+                    const el = document.getElementById(`score-disp-${i}`);
+                    if(el) {
+                        if(i===3) el.innerText = scores.g3 === 999 ? '-' : `${scores.g3}s`;
+                        else if(i===2 || i===5) el.innerText = `${scores[`g${i}`]}`;
+                        else el.innerText = `Lvl ${scores[`g${i}`]}`;
+                    }
                 }
-            }
         }
         updateMenuScores();
 
@@ -642,7 +452,6 @@
             if(id === 3 && document.getElementById('game-area-3').children.length === 0) startGame3();
             if(id === 1) resetUI1();
             if(id === 4) resetUI4();
-            if(id === 6) setupSafeVisuals();
         }
 
         function backToMenu() {
@@ -806,163 +615,7 @@
         }
         function endG5(msg){clearInterval(g5_timerInterval);document.getElementById('word-display').innerText=msg;playSound('lose');setTimeout(()=>{document.getElementById('word-game-ui').classList.add('hidden');document.getElementById('controls-5').classList.remove('hidden');},1500);}
 
-        /* ================= GAME 6: SAFE CRACKER ================= */
-        let g6_level = 1;
-        let g6_targetCode = [];
-        let g6_currentIndex = 0;
-        let g6_angle = 0;
-        let g6_speed = 1.5;
-        let g6_direction = 1; 
-        let g6_animFrame;
-        let g6_playing = false;
-
-        function setupSafeVisuals() {
-            const dial = document.getElementById('safe-dial');
-            const center = dial.querySelector('.dial-center');
-            dial.innerHTML = '';
-            dial.appendChild(center);
-
-            for (let i = 0; i < 10; i++) {
-                const num = document.createElement('div');
-                num.className = 'dial-number';
-                num.textContent = i;
-                const rot = i * 36; 
-                const radius = 65; 
-                const rad = (rot - 90) * (Math.PI / 180);
-                const x = Math.cos(rad) * radius;
-                const y = Math.sin(rad) * radius;
-                
-                num.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg)`;
-                
-                const tick = document.createElement('div');
-                tick.className = 'dial-tick';
-                tick.style.transform = `rotate(${rot}deg)`;
-                
-                dial.appendChild(tick);
-                dial.appendChild(num);
-            }
-        }
-
-        function initGame6() {
-            g6_level = 1;
-            document.getElementById('start-btn-6').style.display = 'none';
-            document.getElementById('controls-6').style.display = 'block';
-            startLevelG6();
-        }
-
-        function startLevelG6() {
-            g6_currentIndex = 0;
-            g6_playing = true;
-            g6_direction = 1;
-            g6_speed = 1.0 + (g6_level * 0.2);
-            
-            let codeLength = 2 + g6_level; 
-            g6_targetCode = [];
-            
-            const list = document.getElementById('safe-code-list');
-            list.innerHTML = '';
-            
-            for(let i=0; i<codeLength; i++) {
-                let num;
-                do { num = Math.floor(Math.random() * 10); } 
-                while (i > 0 && num === g6_targetCode[i-1]);
-                g6_targetCode.push(num);
-                const slot = document.createElement('div');
-                slot.className = 'code-slot';
-                slot.textContent = num;
-                slot.id = `code-slot-${i}`;
-                list.appendChild(slot);
-            }
-
-            document.getElementById('status-6').innerText = `Level ${g6_level}`;
-            document.getElementById('safe-light').className = 'safe-light';
-            highlightCurrentSlot();
-            loopSafe();
-        }
-
-        function highlightCurrentSlot() {
-            document.querySelectorAll('.code-slot').forEach(el => el.classList.remove('current'));
-            if (g6_currentIndex < g6_targetCode.length) {
-                const el = document.getElementById(`code-slot-${g6_currentIndex}`);
-                if(el) el.classList.add('current');
-                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-        }
-
-        function loopSafe() {
-            if (!g6_playing) return;
-            g6_angle += g6_speed * g6_direction;
-            if (g6_angle >= 360) g6_angle -= 360;
-            if (g6_angle < 0) g6_angle += 360;
-            document.getElementById('safe-dial').style.transform = `rotate(${-g6_angle}deg)`;
-            g6_animFrame = requestAnimationFrame(loopSafe);
-        }
-
-        function handleSafeTap() {
-            // prevent processing multiple events quickly (touchstart + mousedown + click)
-            if (!g6_playing) return;
-            if (handleSafeTapLocked) return;
-            handleSafeTapLocked = true;
-            setTimeout(() => handleSafeTapLocked = false, 300);
-
-            const targetNum = g6_targetCode[g6_currentIndex];
-            const targetAngle = targetNum * 36;
-            let diff = Math.abs(g6_angle - targetAngle);
-            if (diff > 180) diff = 360 - diff;
-
-            const tolerance = 14;
-
-            if (diff <= tolerance) {
-                playSound('unlock');
-                const slot = document.getElementById(`code-slot-${g6_currentIndex}`);
-                if (slot) {
-                    slot.classList.remove('current');
-                    slot.classList.add('cracked');
-                }
-                g6_currentIndex++;
-                g6_direction *= -1;
-
-                if (g6_currentIndex >= g6_targetCode.length) {
-                    levelCompleteG6();
-                } else {
-                    highlightCurrentSlot();
-                    const light = document.getElementById('safe-light');
-                    if (light) {
-                        light.className = 'safe-light green';
-                        setTimeout(() => { if (document.getElementById('safe-light')) document.getElementById('safe-light').className = 'safe-light'; }, 200);
-                    }
-                }
-            } else {
-                gameOverG6();
-            }
-        }
-
-        function levelCompleteG6() {
-            g6_playing = false;
-            cancelAnimationFrame(g6_animFrame);
-            playSound('win');
-            fireConfetti();
-            document.getElementById('safe-light').className = 'safe-light green';
-            document.getElementById('status-6').innerText = "BRANKAS TERBUKA!";
-            if (g6_level > scores.g6) { scores.g6 = g6_level; localStorage.setItem('arcade_g6', scores.g6); }
-            g6_level++;
-            setTimeout(() => { startLevelG6(); }, 1500);
-        }
-
-        function gameOverG6() {
-            g6_playing = false;
-            cancelAnimationFrame(g6_animFrame);
-            playSound('lose');
-            document.getElementById('safe-light').className = 'safe-light red';
-            document.getElementById('status-6').innerText = "GAGAL!";
-            document.getElementById('safe-wrapper').style.animation = 'shake 0.4s';
-            setTimeout(() => document.getElementById('safe-wrapper').style.animation = '', 400);
-            document.getElementById('controls-6').style.display = 'none';
-            document.getElementById('start-btn-6').style.display = 'block';
-            document.querySelector('#start-btn-6 button').innerText = "ULANGI LEVEL 1";
-        }
-                // debounce lock for safe tap to prevent double/triple events
-                let handleSafeTapLocked = false;
+        /* Safe Cracker game removed - related JS cleared */
 
         const cvs = document.getElementById('confetti-canvas'), cx = cvs.getContext('2d');
         let parts = [];
