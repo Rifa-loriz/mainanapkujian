@@ -6,26 +6,20 @@
     <title>ZONA GABUT</title>
     <style>
         :root {
-            /* Warna tetap sesuai request */
             --bg-gradient: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
-            --glass-bg: rgba(20, 20, 20, 0.6); /* Lebih gelap dikit biar elegan */
+            --glass-bg: rgba(20, 20, 20, 0.6);
             --glass-border: rgba(255, 255, 255, 0.15);
             --text-color: #ffffff;
             --accent-green: #00e676;
             --accent-red: #ff1744;
             --accent-yellow: #ffea00;
             --accent-blue: #2979ff;
-            
-            /* Safe Colors (Screenshot style) */
-            --safe-box-bg: #5d4037;
-            --safe-box-active: #ffb300;
-            --safe-dial-dark: #263238;
         }
 
         * { box-sizing: border-box; tap-highlight-color: transparent; }
 
         body {
-            font-family: 'Poppins', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; /* Font lebih modern */
+            font-family: 'Poppins', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             background: var(--bg-gradient);
             background-size: 400% 400%;
             animation: gradientBG 15s ease infinite;
@@ -46,7 +40,6 @@
             100% { background-position: 0% 50%; }
         }
 
-        /* Typography Update */
         h1 { 
             font-weight: 900; 
             text-shadow: 0 4px 15px rgba(0,0,0,0.5); 
@@ -85,7 +78,7 @@
         }
         button:active { transform: scale(0.95); }
 
-        /* --- MENU BUTTONS REDESIGN --- */
+        /* --- MENU BUTTONS --- */
         .menu-btn {
             display: flex;
             justify-content: space-between;
@@ -121,15 +114,6 @@
             text-align: center;
             box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
         }
-        
-        .menu-btn.premium {
-            background: linear-gradient(90deg, rgba(255, 179, 0, 0.15), rgba(255, 255, 255, 0.05));
-            border: 1px solid rgba(255, 215, 0, 0.3);
-            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.1);
-        }
-        .menu-btn.premium:hover {
-            box-shadow: 0 4px 25px rgba(255, 215, 0, 0.3);
-        }
 
         .action-btn {
             padding: 14px 28px;
@@ -145,15 +129,6 @@
             width: 100%;
         }
         
-        /* Action btn for Safe Game */
-        .action-btn.safe-btn {
-            background: linear-gradient(45deg, #ff8f00, #ffca28);
-            box-shadow: 0 10px 20px rgba(255, 143, 0, 0.4);
-            color: #3e2723;
-            padding: 22px;
-            font-size: 1.3rem;
-        }
-
         .nav-btn {
             margin-top: 25px;
             background: transparent;
@@ -166,13 +141,80 @@
         .nav-btn:hover { color: white; border-bottom-style: solid; }
 
         .hidden { display: none !important; }
+
+        /* --- GAME OVER OVERLAY (NEW) --- */
+        #game-over-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .go-content {
+            background: rgba(30, 30, 30, 0.9);
+            border: 2px solid var(--accent-red);
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(255, 23, 68, 0.4);
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 90%;
+            width: 350px;
+        }
+
+        .go-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--accent-red);
+            margin: 0;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(255, 23, 68, 0.5);
+        }
+
+        .go-score {
+            font-size: 1.2rem;
+            color: white;
+            margin: 15px 0 30px 0;
+            opacity: 0.9;
+        }
+
+        .go-btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .go-retry {
+            background: white;
+            color: #d32f2f;
+        }
+
+        .go-menu {
+            background: transparent;
+            color: rgba(255,255,255,0.6);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
         
         /* --- GAME 1: SPASIAL --- */
         #game-area-1 { position: relative; width: 100%; height: 350px; background: rgba(0,0,0,0.3); border-radius: 20px; margin-bottom: 20px; overflow: hidden; cursor: crosshair; box-shadow: inset 0 0 20px rgba(0,0,0,0.5); }
         .number-box { position: absolute; width: 50px; height: 50px; background: #fff; color: #333; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; box-shadow: 0 5px 15px rgba(0,0,0,0.5); transition: transform 0.2s, opacity 0.3s; z-index: 10; }
         .hidden-number { color: transparent; background: rgba(255,255,255,0.95); transform: scale(0.9); }
         
-        /* --- GAME 2: SIMON (Updated) --- */
+        /* --- GAME 2: SIMON --- */
         #game-area-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 280px; margin: 30px auto; }
         .color-pad { 
             height: 110px; 
@@ -184,7 +226,6 @@
             background: rgba(255,255,255,0.1);
             position: relative;
         }
-        /* Efek Glow Lebih Terang */
         .color-pad.active { 
             opacity: 1; 
             transform: scale(0.95); 
@@ -215,7 +256,6 @@
         .matrix-cell.correct-click { background: var(--accent-green); box-shadow: 0 0 15px var(--accent-green); }
         .matrix-cell.wrong-click { background: var(--accent-red); animation: shake 0.4s; }
         
-        /* Show solution when lost */
         .matrix-cell.reveal-solution { background: rgba(255, 255, 255, 0.5); box-shadow: 0 0 10px rgba(255,255,255,0.3); animation: pulse 1s infinite; }
         @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(0.95); } 100% { transform: scale(1); } }
 
@@ -230,7 +270,6 @@
         .btn-diff { background: linear-gradient(135deg, #ff5252, #d32f2f); }
         .btn-same { background: linear-gradient(135deg, #69f0ae, #00c853); color: #003300; }
 
-        /* Safe Cracker styles removed */
         .status-bar { 
             background: rgba(0,0,0,0.4); 
             padding: 8px 20px; 
@@ -245,20 +284,25 @@
         }
 
         #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; }
-        
         @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
 
         @media (max-width: 400px) {
             .glass-panel { width: 95%; padding: 25px 15px; }
-            .safe-container { width: 200px; height: 200px; }
-            .dial-tick { transform-origin: 50% 77px; }
-            .code-column { width: 60px; }
             h1 { font-size: 1.8rem; }
-            .code-slot { font-size: 1.1rem; height: 45px; }
         }
     </style>
 </head>
-<body onclick="startMusic()"> <canvas id="confetti-canvas"></canvas>
+<body onclick="startMusic()"> 
+    <canvas id="confetti-canvas"></canvas>
+
+    <div id="game-over-overlay" class="hidden">
+        <div class="go-content">
+            <h2 class="go-title">YAH KALAH!</h2>
+            <div id="go-score" class="go-score">Skor Akhir: 0</div>
+            <button id="go-retry-btn" class="go-btn go-retry">COBA LAGI</button>
+            <button onclick="closeGameOver()" class="go-btn go-menu">MENU UTAMA</button>
+        </div>
+    </div>
 
     <div id="main-menu" class="glass-panel">
         <h1>ZONA GABUT</h1>
@@ -284,11 +328,6 @@
             <span>5. Lari Kata</span>
             <span class="score-badge" id="score-disp-5">0</span>
         </button>
-        <button class="menu-btn premium" onclick="openGame(6)">
-            <span>6. PEMBOBOL BRANKAS</span>
-            <span class="score-badge" id="score-disp-6">Lvl 0</span>
-        </button>
-        
     </div>
 
     <div id="game-container-1" class="glass-panel hidden">
@@ -350,13 +389,9 @@
         <button class="nav-btn" onclick="backToMenu()">Menu Utama</button>
     </div>
 
-    <!-- Safe Cracker game removed -->
-
     <script>
-        // --- AUDIO ENGINE ---
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         let audioCtx;
-        let bgmOscillators = [];
         let isMusicPlaying = false;
 
         function initAudio() {
@@ -367,26 +402,22 @@
         function startMusic() {
             if(isMusicPlaying || !audioCtx) { initAudio(); return; }
             isMusicPlaying = true;
-            // Simple Ambient Drone loop
             playDrone();
-            setInterval(playDrone, 8000); // Loop every 8s
+            setInterval(playDrone, 8000);
         }
 
         function playDrone() {
             if(!audioCtx) return;
             const now = audioCtx.currentTime;
-            // Chord C Major 7 (C, E, G, B) low octave
             const freqs = [130.81, 164.81, 196.00, 246.94]; 
             freqs.forEach((f, i) => {
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
                 osc.type = 'sine';
                 osc.frequency.value = f;
-                
                 gain.gain.setValueAtTime(0, now);
-                gain.gain.linearRampToValueAtTime(0.015, now + 2); // Soft fade in
-                gain.gain.linearRampToValueAtTime(0, now + 8); // Fade out
-                
+                gain.gain.linearRampToValueAtTime(0.015, now + 2);
+                gain.gain.linearRampToValueAtTime(0, now + 8);
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
                 osc.start(now);
@@ -414,12 +445,11 @@
                 case 'click': playTone(800, 'triangle', 0.05); break;
                 case 'win': setTimeout(() => playTone(600, 'sine', 0.1), 0); setTimeout(() => playTone(800, 'sine', 0.1), 100); setTimeout(() => playTone(1200, 'sine', 0.4), 200); break;
                 case 'lose': playTone(150, 'sawtooth', 0.4); setTimeout(() => playTone(100, 'sawtooth', 0.4), 300); break;
-                case 'simon0': playTone(261.63, 'sine', 0.3); break; // C4
-                case 'simon1': playTone(329.63, 'sine', 0.3); break; // E4
-                case 'simon2': playTone(392.00, 'sine', 0.3); break; // G4
-                case 'simon3': playTone(523.25, 'sine', 0.3); break; // C5
+                case 'simon0': playTone(261.63, 'sine', 0.3); break;
+                case 'simon1': playTone(329.63, 'sine', 0.3); break;
+                case 'simon2': playTone(392.00, 'sine', 0.3); break;
+                case 'simon3': playTone(523.25, 'sine', 0.3); break;
                 case 'flip': playTone(400, 'sine', 0.05); break;
-                case 'unlock': playTone(880, 'square', 0.1); break;
             }
         }
 
@@ -443,11 +473,33 @@
         }
         updateMenuScores();
 
+        // --- NEW OVERLAY LOGIC ---
+        function showGameOver(scoreText, retryCallback) {
+            const overlay = document.getElementById('game-over-overlay');
+            const scoreEl = document.getElementById('go-score');
+            const retryBtn = document.getElementById('go-retry-btn');
+            
+            scoreEl.innerText = scoreText;
+            overlay.classList.remove('hidden');
+            
+            // Assign retry function dynamically
+            retryBtn.onclick = () => {
+                overlay.classList.add('hidden');
+                retryCallback();
+            };
+        }
+
+        function closeGameOver() {
+            document.getElementById('game-over-overlay').classList.add('hidden');
+            backToMenu();
+        }
+
         function openGame(id) {
             initAudio(); 
             document.getElementById('main-menu').classList.add('hidden');
-            for(let i=1; i<=6; i++) document.getElementById('game-container-' + i).classList.add('hidden');
-            document.getElementById('game-container-' + id).classList.remove('hidden');
+            for(let i=1; i<=5; i++) document.getElementById('game-container-' + i).classList.add('hidden');
+            const container = document.getElementById('game-container-' + id);
+            if(container) container.classList.remove('hidden');
             
             if(id === 3 && document.getElementById('game-area-3').children.length === 0) startGame3();
             if(id === 1) resetUI1();
@@ -456,9 +508,8 @@
 
         function backToMenu() {
             clearInterval(g5_timerInterval);
-            cancelAnimationFrame(g6_animFrame); 
             document.getElementById('main-menu').classList.remove('hidden');
-            for(let i=1; i<=6; i++) document.getElementById('game-container-' + i).classList.add('hidden');
+            for(let i=1; i<=5; i++) document.getElementById('game-container-' + i).classList.add('hidden');
             updateMenuScores();
         }
 
@@ -484,11 +535,22 @@
             if (num === 1) document.querySelectorAll('.number-box').forEach(b => { if (b.dataset.val != 1) b.classList.add('hidden-number'); });
             if (num === g1_nextExpected) {
                 el.style.opacity = 0; el.style.pointerEvents = 'none';
-                if (num === g1_currentNumbers.length) { playSound('win'); fireConfetti(); if(g1_level > scores.g1) { scores.g1 = g1_level; localStorage.setItem('arcade_g1', scores.g1); } g1_level++; setTimeout(() => startGame1(g1_level + 3), 1000); } else g1_nextExpected++;
-            } else { g1_isPlaying = false; playSound('lose'); document.getElementById('status-1').innerText = "GAGAL!"; document.getElementById('status-1').style.color = "var(--accent-red)"; document.querySelectorAll('.number-box').forEach(b => b.classList.remove('hidden-number')); document.getElementById('controls-1').classList.remove('hidden'); g1_level = 1; }
+                if (num === g1_currentNumbers.length) { 
+                    playSound('win'); fireConfetti(); 
+                    if(g1_level > scores.g1) { scores.g1 = g1_level; localStorage.setItem('arcade_g1', scores.g1); } 
+                    g1_level++; setTimeout(() => startGame1(g1_level + 3), 1000); 
+                } else g1_nextExpected++;
+            } else { 
+                // LOSE GAME 1
+                g1_isPlaying = false; 
+                playSound('lose'); 
+                document.querySelectorAll('.number-box').forEach(b => b.classList.remove('hidden-number')); 
+                showGameOver("Level Terakhir: " + g1_level, initGame1);
+                g1_level = 1; 
+            }
         }
 
-        /* --- GAME 2: SIMON (MODIFIED: RANDOM FLOW) --- */
+        /* --- GAME 2: SIMON --- */
         let g2_seq=[], g2_step=0, g2_active=false, g2_level = 1;
         function startGame2(){ g2_level=1; g2_seq=[]; document.getElementById('controls-2').style.display='none'; nextRoundG2(); }
         
@@ -498,9 +560,8 @@
             document.getElementById('status-2').innerText=`Skor: ${g2_level-1}`;
             if((g2_level-1)>scores.g2){scores.g2=g2_level-1; localStorage.setItem('arcade_g2',scores.g2);}
             
-            // NEW LOGIC: Generate completely new sequence every level
             g2_seq = [];
-            let steps = g2_level + 2; // Start with 3 steps
+            let steps = g2_level + 2;
             for(let k=0; k<steps; k++) {
                 g2_seq.push(Math.floor(Math.random()*4));
             }
@@ -524,10 +585,10 @@
             if(!g2_active)return; 
             flashPad(idx); 
             if(idx!==g2_seq[g2_step]){ 
+                // LOSE GAME 2
                 playSound('lose'); 
                 g2_active=false; 
-                document.getElementById('status-2').innerText="GAME OVER"; 
-                document.getElementById('controls-2').style.display='block'; 
+                showGameOver("Skor Akhir: " + (g2_level-1), startGame2);
                 g2_level = 1;
             } else { 
                 g2_step++; 
@@ -546,7 +607,7 @@
         function flipCard(c){ if(g3_l||c.classList.contains('flipped')||c.classList.contains('matched'))return; playSound('flip'); c.classList.add('flipped'); g3_f.push(c); if(g3_f.length===2)checkMatch(); }
         function checkMatch(){ g3_l=true; const [c1,c2]=g3_f; if(c1.dataset.e===c2.dataset.e){ setTimeout(()=>{ playSound('win'); c1.classList.add('matched'); c2.classList.add('matched'); g3_m+=2; g3_f=[]; g3_l=false; if(g3_m===16){ clearInterval(g3_int); const t=Math.floor((Date.now()-g3_start)/1000); if(t<scores.g3){scores.g3=t; localStorage.setItem('arcade_g3',scores.g3);} document.getElementById('controls-3').classList.remove('hidden'); fireConfetti(); } },500); } else { setTimeout(()=>{c1.classList.remove('flipped');c2.classList.remove('flipped');g3_f=[];g3_l=false;},1000); } }
 
-        /* --- GAME 4: MATRIKS (MODIFIED: SHOW ANSWER) --- */
+        /* --- GAME 4: MATRIKS --- */
         let g4_l=1,g4_can=false,g4_p=[],g4_u=[];
         function resetUI4(){g4_l=1;document.getElementById('status-4').innerText="Level 1";document.getElementById('controls-4').style.display='block';document.getElementById('game-area-4').innerHTML='';}
         function startGame4(){document.getElementById('controls-4').style.display='none';genG4();}
@@ -559,18 +620,19 @@
                     playSound('win');if(g4_l>scores.g4){scores.g4=g4_l;localStorage.setItem('arcade_g4',scores.g4);}g4_l++;setTimeout(genG4,1000);
                 }
             } else {
+                // LOSE GAME 4
                 c.classList.add('wrong-click');
                 playSound('lose');
-                // SHOW ANSWER logic
                 g4_p.forEach(idx => {
                     const el = document.getElementById('game-area-4').children[idx];
                     if(!el.classList.contains('correct-click')) el.classList.add('reveal-solution');
                 });
-                document.getElementById('controls-4').style.display='block';g4_l=1;
+                showGameOver("Level Terakhir: " + g4_l, startGame4);
+                g4_l=1;
             }
         }
 
-        /* --- GAME 5: LARI KATA (MODIFIED: UX) --- */
+        /* --- GAME 5: LARI KATA --- */
         let g5_timerInterval;
         function startGame5(){ document.getElementById('controls-5').classList.add('hidden'); document.getElementById('word-game-ui').classList.remove('hidden'); document.getElementById('status-5').innerText="Skor: 0"; nextWordG5(true); }
         let g5_prev="",g5_curr="",g5_score=0; const wPool=["API","AIR","BATU","KAYU","EMAS","BESI","GULA","KOPI","NASI"];
@@ -581,7 +643,6 @@
             
             document.getElementById('word-display').innerText=g5_curr; 
             
-            // UX Update
             if(first) document.getElementById('word-hint-text').innerText = "Hafalkan Kata Ini!";
             else document.getElementById('word-hint-text').innerText = "Bandingkan dgn kata SEBELUMNYA";
 
@@ -589,7 +650,7 @@
             clearInterval(g5_timerInterval); 
             
             if(!first){
-                let t=2500 - (g5_score * 50); // Makin cepat
+                let t=2500 - (g5_score * 50); 
                 if(t < 1000) t = 1000;
                 let maxT = t;
                 g5_timerInterval=setInterval(()=>{
@@ -613,9 +674,13 @@
                 endG5("SALAH TEBAK!");
             } 
         }
-        function endG5(msg){clearInterval(g5_timerInterval);document.getElementById('word-display').innerText=msg;playSound('lose');setTimeout(()=>{document.getElementById('word-game-ui').classList.add('hidden');document.getElementById('controls-5').classList.remove('hidden');},1500);}
-
-        /* Safe Cracker game removed - related JS cleared */
+        function endG5(msg){
+            // LOSE GAME 5
+            clearInterval(g5_timerInterval);
+            document.getElementById('word-display').innerText=msg;
+            playSound('lose');
+            showGameOver("Skor Akhir: " + g5_score, startGame5);
+        }
 
         const cvs = document.getElementById('confetti-canvas'), cx = cvs.getContext('2d');
         let parts = [];
